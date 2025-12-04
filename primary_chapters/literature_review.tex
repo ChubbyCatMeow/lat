@@ -1,0 +1,29 @@
+\chapter{Literature Review}
+
+\section{Relationship with Undergraduate Studies}
+
+The development of the APS Fire Alarm System included the practical application of theoretical concepts and technical skills that were learned during my undergraduate studies in Computer Science. Several core courses provided the basic knowledge needed to architect and implement this complicated IoT platform.
+\begin{itemize}
+     \item \textbf{CSE309: Web Application \& Internet:} The basic back-end logic has been developed using Django which is a high level Python web framework. This course provided me with the necessary skills on how to design good APIs for the rest framework, how to handle the http requests/responses, and how to handle user sessions. The implementation of JWT (JSON Web Token) authentication for the mobile application and MVC (Model-View-Controller) architectural pattern used in the Django project are direct applications of the curriculum from CSE309.
+     
+    \item \textbf{CSC430: Data Communication and Networking:} This course was important to learn the communication protocols that are responsible for the backbone of the system. The use of MQTT (Message Queuing Telemetry Transport) for lightweight and low-bandwidth telemetry of devices is an application that has direct implications to concepts of application layer protocols and publish-subscribe models that have been learned in this course. Furthermore, the knowledge of the WebSocket handshake mechanisms (Upgrade headers) for real-time dashboard updates heavily uses the networking principles from CSC430.
+
+    \item \textbf{CSC401: Database Management:} The persistent storage layer of the fire alarm system required a good relational database schema. Concepts of Normalization were used to design the Device, User and Alert tables to reduce redundancy. Specifically, the self-referencing foreign key management of the Master-Slave device relationship and query optimization for the real-time dashboard with database indexing are examples of the advanced database management techniques that were taught in CSC401.
+    
+    \item \textbf{CSC445: Software Engineering:} In this project, a structured Software Development Life Cycle (SDLC) was followed. The modular structure of the application (in which the device, notification and billing are divided into separate apps), the implementation of Soft Delete patterns (AuditSoftDeleteModel) for data integrity and following the best practices for version control all indicate the software engineering principles of maintainability and scalability that are highlighted in this course.
+    
+    \item \textbf{CSE307: System Analysis and Design:} Before the implementation, the analysis of the requirements for the "Mesh Network" logic and the definition of the system constraints (e.g. how to handle offline devices) was based on the feasibility analysis and requirement modeling techniques covered in this course.
+\end{itemize}
+\section{Related works}
+
+The area of IoT-based fire safety has undergone much research and commercial development, but most of it has focused on residential or high-end industrial applications rather than the kind of agri-tech niche covered by Adorsho Pranisheba.
+\begin{itemize}
+    \item \textbf{Residential Smart Detectors (e.g. Google Nest Protect):}
+    Commercial products such as Google Nest Protect use Wi-Fi to send alerts to user smartphones. While effective for single homes, they do not have the Mesh Networking capability needed to cost effectively cover large dispersed agricultural facilities. Unlike the APS system which uses a Master-Slave architecture to reduce the cellular connectivity costs, residential solutions generally require a direct internet connection for each unit, and are therefore prohibitively expensive for deployment on a large scale for farm applications.
+    
+    \item \textbf{Industrial Fire Panels (e.g. Siemens, Honeywell):}
+    Traditional industrial systems are powerful but are often based on proprietary, wired infrastructure, as well as locally located control panels. They are intended for on-site monitoring by security personnel as opposed to remote monitoring by farm owners. The APS Fire Alarm System stands apart from the rest because it is a "cloud-first" solution that decentralizes monitoring and gives alerts directly to the owner's mobile device via FCM (Firebase Cloud Messaging) regardless of where the owner is located.
+    
+    \item \textbf{Academic IoT Fire Projects:}
+    Various academic papers have been suggested based on Arduino or Raspberry pi based fire detection system using GSM modules for SMS alert. While these are true in concept, most of the times these lack the scalable backend infrastructure that is needed for commercial deployment. My project improves on this by providing a production-grade Django Channels layer for real-time visualization and a Redis-backed task queue (Celery) for robust alert escalation, bridging the gap between prototype and production-ready "Hardware-as-a-Service" platforms. 
+\end{itemize}

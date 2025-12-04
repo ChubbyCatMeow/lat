@@ -1,0 +1,54 @@
+\chapter{Introduction}
+
+\section{Overview/Background of the Work}
+
+The internship report documents the development of the APS Fire Alarm System which is a project that was undertaken in my internship at Adorsho Pranisheba. Adorsho Pranisheba is a technology-driven agri-fintech organization based in Bangladesh that aims at modernizing the agricultural sector with the aid of technology. The company aims at empowering small farm owners and industrial livestock plants with digital solution, such as livestock insurance, health monitoring, as well as protecting their assets.
+
+Fire safety is an essential issue in the context of livestock care and agricultural facilities. The farms are in the rural or semi-urban locations where time taken to respond to an emergency can be long. An outbreak of fire in a poultry house or dairy farm will cause catastrophic economic losses and death of animals before anyone can come to rescue. Ordinary and stand-alone smoke detectors are insufficient for these environments because they rely on audible alarms that may go unheard in large, noisy, or unmanned facilities.
+
+In order to overcome this essential gap, Me and my team were assigned to develop the backend infrastructure for a smart, IoT-based fire alarm system. The system shall offer real time monitoring, centralized alerts, and automated notification of the farm owners through mobile applications. Using modern technologies, including the MQTT protocol to connect sensors and Django Channels to communicate with the web in real time, the system will guarantee that the owners of the farms are informed about possible risks immediately, no matter where they are physically. This venture is in line with the mission of Adorsho Pranisheba of ensuring that agriculture is de-risked and the assets of the farmers fully covered.
+\newpage
+\section{Objectives}
+The main goal of this project was to develop and deploy a highly scalable, high-performance backend server to an IoT fire alarm system to be used in agriculture and business.
+
+Certain technical and functional goals were:
+\begin{itemize}
+    \item \textbf{Real-Time Telemetry Ingestion:} To create a high-performance ingestion layer that is capable of accepting and processing sensor data (smoke levels, device status, battery health) of IoT devices via the lightweight MQTT protocol.
+
+    \item \textbf{Mesh Network Support:} To support logic to implement the Master-Slave device setups, it would need to allow one single Master device to report data on many Slave detectors. This plays an important role in covering farm areas at low costs without having to install a SIM card per sensor.
+
+    \item \textbf{Live Monitoring Dashboard:} To develop a real-time web dashboard based on the WebSockets protocol (Django Channels) and Redis to allow hardening administrators to see the status of all devices forever without page refreshes.
+
+    \item \textbf{Automated Alerting System:} To develop a robust alert engine that will immediately send out the push notifications through Firebase Cloud Messaging (FCM) when the smoke is detected, and the user will then receive a series of periodic notifications (through Celery background tasks) until the problem is addressed.
+
+    \item \textbf{Mobile App Integration:} To create and expose secure RESTful APIs through which the mobile application of the company can be able to register the devices, receive alerts and handle user subscriptions.
+
+    \item \textbf{Subscription Management:} To incorporate a Hardware-as-a-Service model by having automated subscription tracking, which would provide continuity in service delivery as well as commercial viability.
+\end{itemize}
+\newpage
+\section{Scopes}
+The scope of the project involves a complete backend development lifecycle, database design, and application logic to support the APS Fire Alarm System with certain exceptions in infrastructure orchestration and e-commerce processes.
+\begin{itemize}
+    \item In-Scope:
+    \begin{enumerate}
+        \item \textbf{Backend Development:} Develop and code the core application in Python and Django, and the schema of the database of Users, Devices, Alerts, and Subscriptions.
+
+        \item \textbf{IoT Communication:} The deployment of the MQTT client service to deal with two-way communication between the hardware devices and the server.
+
+        \item \textbf{API Development:} Design of full API endpoints in the mobile application to manage the user authentication, device management, and device notification preferences.
+
+        \item \textbf{Live Services:} The WebSocket layer and Redis are developed to visualize the live data on the screen.
+
+        \item \textbf{Subscription Logic:} Subscription lifecycle, grace period and payment integration logic implementation regarding service continuity.
+    \end{enumerate}
+    \item Out-of-Scope:
+        \begin{enumerate}
+        \item \textbf{Hardware Design:} The actual physical design, fabrication of the circuit and firmware programming of the smoke detector hardware was done by another hardware engineering team. The task that I was involved in was purely about the processing of information sent by such devices.
+
+        \item \textbf{Mobile App Development:} The mobile development team did the Android/iOS mobile application interface development, though with my assistance in the provision of the APIs and documentation.
+
+        \item \textbf{Device Order Management:} The e-commerce module which manages the ordering of actual devices, inventory and the administrative fulfillment processes (packaging, shipping) was created by other members of the team and was not included in my duties.
+
+        \item \textbf{Deployment:} The application was container-friendly, but the deployment and the orchestration of Docker containers and Kubernetes and CI/CD pipelines were handled by the dedicated DevOps team. My task was not to create the functionality of the application code as it would be deployed to the environment.
+    \end{enumerate}
+\end{itemize}
